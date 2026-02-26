@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Doce Nobre - Bolos Artesanais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, #5BC0DE 0%, #87CEEB 100%);
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            justify-self: start;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .logo img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+            animation: float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 5px;
+        }
+
+        header.scrolled .logo img {
+            width: 70px;
+            height: 70px;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .lang-btn.active {
+            background: rgba(255,255,255,0.4);
+            border-color: white;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-self: end;
+        }
+
+        .phone {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .phone:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-delivery {
+            background: linear-gradient(135deg, #F5A9B8 0%, #E89AAA 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(245, 169, 184, 0.4);
+            transition: all 0.3s;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .btn-delivery:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 169, 184, 0.6);
+        }
+
+        /* Wave decoration */
+        .wave {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .wave svg {
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, #D4EEF7 0%, #B8E0F0 100%);
+            padding: 280px 20px 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            color: #6B4423;
+            font-size: 48px;
+            margin-bottom: 30px;
+            margin-top: 0;
+            font-weight: 700;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            color: #8B7B6B;
+            font-size: 18px;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, #F5A9B8 0%, #E89AAA 100%);
+            color: white;
+            padding: 16px 50px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(245, 169, 184, 0.4);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(245, 169, 184, 0.6);
+        }
+
+        /* Products Section */
+        .products {
+            background: linear-gradient(180deg, #8B7355 0%, #A08870 100%);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .products::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(180deg, #B8E0F0 0%, #8B7355 100%);
+            clip-path: ellipse(100% 100% at 50% 0%);
+        }
+
+        .products h2 {
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .products-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #E89327 0%, #F5A93B 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(232, 147, 39, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .product-tag.recheados {
+            background: linear-gradient(135deg, #E89327 0%, #F5A93B 100%);
+        }
+
+        .product-tag.nossos-bolos {
+            background: linear-gradient(135deg, #D2691E 0%, #CD853F 100%);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .product-name {
+            color: #6B4423;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-price {
+            background: linear-gradient(135deg, #8B4513 0%, #6B4423 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .price-currency {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .price-value {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, #A08870 0%, #8B7355 100%);
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .about p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .about-image {
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 400px;
+            margin: 0 auto;
+            aspect-ratio: 1/1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, #8B7355 0%, #6B4423 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .contact p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 30px;
+        }
+
+        .contact-text {
+            text-align: left;
+        }
+
+        .contact-text strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        /* Social Media Buttons in Contact Section */
+        .social-media-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .social-media-section h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .social-buttons-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn-large {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .social-btn-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .social-btn-large.whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+        }
+
+        .social-btn-large.instagram {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .contact-text strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #3E2816;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #F5A9B8 0%, #E89AAA 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(245, 169, 184, 0.4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(245, 169, 184, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 0;
+            }
+
+            .wave svg {
+                height: 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            nav {
+                grid-template-columns: auto 1fr auto;
+                gap: 15px;
+                padding: 5px 15px;
+                align-items: center;
+            }
+
+            .logo {
+                order: 2;
+                justify-self: center;
+            }
+
+            .logo img {
+                width: 60px;
+                height: 60px;
+            }
+
+            header.scrolled .logo img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-right {
+                order: 3;
+                justify-self: end;
+                gap: 8px;
+                width: auto;
+            }
+
+            .language-selector {
+                order: 1;
+                justify-self: start;
+                gap: 5px;
+            }
+
+            .lang-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .phone {
+                display: none;
+            }
+
+            .btn-delivery {
+                padding: 8px 12px;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+
+            .hero {
+                padding: 200px 15px 60px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+                line-height: 1.3;
+                padding: 0 10px;
+                margin-bottom: 15px;
+                margin-top: 0;
+            }
+
+            .hero p {
+                font-size: 14px;
+                line-height: 1.6;
+                padding: 0 10px;
+                max-width: 100%;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .btn-cta {
+                font-size: 14px;
+                padding: 12px 28px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-text {
+                text-align: center;
+            }
+
+            .social-buttons-grid {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .social-btn-large {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="wave" style="transform: rotate(180deg); margin-top: -1px;">
+            <svg viewBox="0 0 1200 60" fill="#5BC0DE" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,30 Q300,0 600,30 T1200,30 L1200,0 L0,0 Z"></path>
+            </svg>
+        </div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                <li><a href="#produtos" data-i18n="nav.products">Produtos</a></li>
+                <li><a href="#quem-somos" data-i18n="nav.about">Quem Somos</a></li>
+                <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+            </ul>
+            <div class="logo">
+                <img src="images/logo principal.jpeg" alt="Logo Bolos Paula">
+            </div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <button class="lang-btn" data-lang="pt-BR" onclick="languageManager.setLanguage('pt-BR')" title="Português">🇧🇷</button>
+                    <button class="lang-btn" data-lang="es" onclick="languageManager.setLanguage('es')" title="Español">🇪🇸</button>
+                    <button class="lang-btn" data-lang="en-US" onclick="languageManager.setLanguage('en-US')" title="English">🇺🇸</button>
+                </div>
+                <a href="https://wa.me/15308068154" target="_blank" class="phone">  
+                    📞 <span data-i18n="header.phone">+1 (530) 806-8154</span>
+                </a>
+                <a href="#contato" class="btn-delivery" data-i18n="header.delivery">Peça pelo delivery</a>
+            </div>
+        </nav>
+        <div class="wave">
+            <svg viewBox="0 0 1200 60" fill="#D4EEF7" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,30 Q300,60 600,30 T1200,30 L1200,60 L0,60 Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Hero Section - Updated v2.0 -->
+    <section class="hero" id="home">
+        <h1 data-i18n="hero.title">Doce Nobre</h1>
+        <p data-i18n="hero.subtitle">Nossa paixão é criar Doce Nobre artesanais. Cada bolo é feito com ingredientes selecionados e muito carinho, garantindo qualidade e sabor incomparável para tornar sua ocasião especial ainda mais doce.</p>
+        <a href="#produtos" class="btn-cta" data-i18n="hero.cta">Conheça nosso mostruario</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="produtos">
+        <h2 data-i18n="products.title">Nossos Bolos</h2>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card" onclick="openModal('product.chocolate', 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&h=600&fit=crop')">
+                <span class="product-tag recheados" data-i18n="products.tag.filled">RECHEADOS</span>
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Bolo de Chocolate" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name" data-i18n="product.chocolate">Bolo de Chocolate</h3>
+                    <div class="product-price">
+                        <span class="price-currency" data-i18n="currency">R$</span>
+                        <span class="price-value">65,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" onclick="openModal('product.honeycake.jar', 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=800&h=600&fit=crop')">
+                <span class="product-tag recheados" data-i18n="products.tag.filled">RECHEADOS</span>
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&h=300&fit=crop" alt="Fatia de bolo" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name" data-i18n="product.honeycake.jar">Fatia de bolo</h3>
+                    <div class="product-price">
+                        <span class="price-currency" data-i18n="currency">R$</span>
+                        <span class="price-value">15,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" onclick="openModal('product.strawberry', 'https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=800&h=600&fit=crop')">
+                <span class="product-tag recheados" data-i18n="products.tag.filled">RECHEADOS</span>
+                <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=400&h=300&fit=crop" alt="Bolo de Oreo" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name" data-i18n="product.strawberry">Bolo de Oreo</h3>
+                    <div class="product-price">
+                        <span class="price-currency" data-i18n="currency">R$</span>
+                        <span class="price-value">15,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" onclick="openModal('product.special', 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=800&h=600&fit=crop')">
+                <span class="product-tag nossos-bolos" data-i18n="products.tag.special">ESPECIAIS</span>
+                <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=400&h=300&fit=crop" alt="Bolo de Chocolate" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name" data-i18n="product.special">Bolo Especial</h3>
+                    <div class="product-price">
+                        <span class="price-currency" data-i18n="currency">R$</span>
+                        <span class="price-value">85,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card" onclick="openModal('product.coconut', 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&h=600&fit=crop')">
+                <span class="product-tag recheados" data-i18n="products.tag.filled">RECHEADOS</span>
+                <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&h=300&fit=crop" alt="Bolo de Coco" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name" data-i18n="product.coconut">Bolo de Morango</h3>
+                    <div class="product-price">
+                        <span class="price-currency" data-i18n="currency">R$</span>
+                        <span class="price-value">75,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card" onclick="openModal('product.strawberry.cake', 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=800&h=600&fit=crop')">
+                <span class="product-tag recheados" data-i18n="products.tag.filled">RECHEADOS</span>
+                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&h=300&fit=crop" alt="Bolo de Morango" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name" data-i18n="product.strawberry.cake">Bolo de Morango</h3>
+                    <div class="product-price">
+                        <span class="price-currency" data-i18n="currency">R$</span>
+                        <span class="price-value">80,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="quem-somos">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 data-i18n="about.title">Quem Somos</h2>
+                <p data-i18n="about.text1">Somos apaixonados por confeitaria e dedicados a criar momentos especiais através dos nossos bolos artesanais.</p>
+                <p data-i18n="about.text2">Cada bolo é feito com ingredientes selecionados e muito carinho, garantindo qualidade e sabor incomparável.</p>
+                <p data-i18n="about.text3">Nossa missão é adoçar sua vida com criações únicas que transformam qualquer ocasião em uma celebração inesquecível.</p>
+            </div>
+            <div class="about-image">
+                <img src="images/logo com bege.jpeg" alt="Nossa História">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contato">
+        <h2>Entre em Contato</h2>
+        <p>Estamos prontos para atender você e criar o bolo perfeito para sua ocasião especial!</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <span class="contact-icon">📞</span>
+                <div class="contact-text">
+                    <strong>WhatsApp</strong>
+                    <a href="https://wa.me/15308068154" target="_blank" style="color: white; text-decoration: none;">+1 (530) 806-8154</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <div class="contact-text">
+                    <strong>Localização</strong>
+                    El Sobrante, California
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">⏰</span>
+                <div class="contact-text">
+                    <strong>Horário de Atendimento</strong>
+                    Segunda a Sábado: 9h às 18h
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Section -->
+        <div class="social-media-section">
+            <h3>Conecte-se Conosco</h3>
+            <div class="social-buttons-grid">
+                <a href="#" class="social-btn-large whatsapp" id="whatsappBtn">
+                    <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    <span data-i18n="social.whatsapp">WhatsApp</span>
+                </a>
+                <a href="https://www.instagram.com/docenobre" target="_blank" class="social-btn-large instagram">
+                    <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                    </svg>
+                    <span data-i18n="social.instagram">Instagram</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p data-i18n="footer.rights">&copy; 2026 Doce Nobre. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Modal for Image Zoom -->
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modalImage" src="" alt="Imagem Ampliada">
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <!-- Translation System -->
+    <script src="translations.js"></script>
+    
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+                scrollTopBtn.classList.add('visible');
+            } else {
+                header.classList.remove('scrolled');
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Modal functions - Redirect to WhatsApp with product interest
+        function openModal(productKey, imageSrc) {
+            // Número do WhatsApp (formato internacional sem +)
+            const phoneNumber = '15308068154'; // +1 (530) 806-8154
+            
+            // Pega o nome do produto traduzido
+            let productName = 'Bolo';
+            if (window.languageManager && typeof window.languageManager.translate === 'function') {
+                productName = window.languageManager.translate(productKey);
+            }
+            
+            // Monta a mensagem com nome do produto
+            let message = `Olá! Tenho interesse neste bolo: ${productName}`;
+            
+            // Tenta pegar a tradução se o languageManager estiver disponível
+            if (window.languageManager && typeof window.languageManager.translate === 'function') {
+                const baseMessage = window.languageManager.translate('whatsapp.product.interest');
+                message = `${baseMessage} ${productName}`;
+            }
+            
+            // Monta a URL do WhatsApp
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Abre em nova aba
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe product cards for animation on scroll
+        document.querySelectorAll('.product-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Log page load
+        console.log('🍰 Bolos Paula - Website carregado com sucesso!');
+    </script>
+</body>
+</html>
